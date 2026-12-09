@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cᵢᵢd ₑdᵢₜz — Portfólio</title>
+  <meta name="description" content="Scripts, extensões e presets para After Effects.">
+  <meta name="theme-color" content="#08080d">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 2 4 14h6.6L9.5 22 20 9.5h-6.8L13.5 2Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name" data-brand>Cᵢᵢd ₑdᵢₜz</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#sobre" data-i18n="nav.about">Sobre</a>
+        <a href="#contato" data-i18n="nav.contact">Contato</a>
+        <a class="nav-support" href="https://livepix.gg/ciid" target="_blank" rel="noopener" data-i18n="nav.support">Apoiar</a>
+      </nav>
+
+      <div class="header-actions">
+        <p class="header-visits" aria-label="Contador de visitas" title="Visitas no site">
+          <span class="visits-label">visitas</span>
+          <img class="visits-badge" src="https://hits.sh/ciid-editz.netlify.app.svg?style=flat&label=&labelColor=1a1c24&color=8e5bff" alt="Contador de visitas" loading="eager" decoding="async" height="20">
+        </p>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="sr-only" data-i18n="a11y.menu">Abrir menu</span>
+          <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ================= HOME ================= -->
+    <div id="view-home">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">Portfólio · After Effects</span></p>
+            <h1 class="hero-title">
+              <span data-i18n="hero.line1">Ferramentas que</span>
+              <span class="grad" data-i18n="hero.line2">aceleram</span>
+              <span data-i18n="hero.line3">sua criação.</span>
+            </h1>
+            <p class="hero-sub" data-i18n="hero.sub">Scripts, painéis e presets para After Effects. Feitos para tirar as tarefas repetitivas do caminho e devolver o tempo para o que importa: criar.</p>
+            <div class="hero-cta">
+              <a class="btn btn--primary" href="#projetos">
+                <span data-i18n="hero.cta1">Ver projetos</span>
+                <span class="icon" data-icon="arrow"></span>
+              </a>
+              <a class="btn btn--ghost" href="#contato" data-i18n="hero.cta2">Falar comigo</a>
+            </div>
+            <ul class="hero-tags" aria-label="Tecnologias">
+              <li>After Effects</li>
+              <li>ExtendScript</li>
+              <li>CEP</li>
+              <li>ScriptUI</li>
+              <li>Presets</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="cover-stack" id="hero-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--projects" id="projetos">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="projects.eyebrow">Portfólio</span></p>
+            <h2 data-i18n="projects.title">Projetos</h2>
+            <p class="section-desc" data-i18n="projects.desc">Ferramentas que uso no dia a dia e que agora estão disponíveis para baixar. Escolha uma categoria ou busque por nome e tag.</p>
+          </div>
+
+          <div class="toolbar">
+            <div class="filters" id="filters" role="group" aria-label="Categorias"></div>
+            <label class="search">
+              <span class="icon" data-icon="search"></span>
+              <input id="search" type="search" autocomplete="off" data-i18n-placeholder="projects.search" placeholder="Buscar por nome ou tag…">
+              <span class="sr-only" data-i18n="projects.searchLabel">Buscar projetos</span>
+            </label>
+          </div>
+
+          <p class="results" id="results" aria-live="polite"></p>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden>
+            <p class="empty-title" data-i18n="projects.emptyTitle">Nenhum projeto encontrado</p>
+            <p class="empty-text" data-i18n="projects.emptyText">Tente outra busca ou selecione outra categoria.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--about" id="sobre">
+        <div class="wrap about-grid">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="about.eyebrow">Sobre</span></p>
+            <h2 data-i18n="about.title">Quem faz</h2>
+            <p class="about-role" data-role-text></p>
+            <div class="about-links" data-social="about"></div>
+          </div>
+          <div class="about-body">
+            <p class="about-bio" data-bio></p>
+            <h3 class="mini-title" data-i18n="about.toolsTitle">Ferramentas &amp; tecnologias</h3>
+            <ul class="skill-list">
+              <li>After Effects</li>
+              <li>ExtendScript</li>
+              <li>CEP / CEP Panels</li>
+              <li>ScriptUI</li>
+              <li>JavaScript</li>
+              <li>PowerShell</li>
+              <li>Motion Design</li>
+              <li>UI para plugins</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--contact" id="contato">
+        <div class="wrap">
+          <div class="contact-card">
+            <div class="contact-glow" aria-hidden="true"></div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="contact.eyebrow">Contato</span></p>
+            <h2 data-i18n="contact.title">Tem uma ideia ou dúvida?</h2>
+            <p class="contact-text" data-i18n="contact.text">Se você quer adaptar uma ferramenta, sugerir uma ideia ou só trocar uma conversa sobre After Effects, me manda uma mensagem.</p>
+            <div class="contact-actions">
+              <a class="btn btn--primary" data-email-link href="mailto:nsiideoficial@gmail.com">
+                <span class="icon" data-icon="mail"></span>
+                <span data-i18n="contact.button">Enviar e-mail</span>
+              </a>
+              <span class="contact-mail" data-email-text>nsiideoficial@gmail.com</span>
+              <a class="btn btn--ghost btn--support" href="https://livepix.gg/ciid" target="_blank" rel="noopener">
+                <span class="icon" data-icon="heart"></span>
+                <span data-i18n="contact.support">Apoiar no Live Pix</span>
+              </a>
+            </div>
+            <div class="about-links" data-social="contact"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DETALHE DO PROJETO ================= -->
+    <div id="view-projeto" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 2 4 14h6.6L9.5 22 20 9.5h-6.8L13.5 2Z" fill="currentColor"/></svg>
+        </span>
+        <span><span data-brand>Cᵢᵢd ₑdᵢₜz</span> · <span data-i18n="footer.tagline">Ferramentas para After Effects</span></span>
+      </div>
+      <div class="footer-right">
+        <div class="about-links" data-social="footer"></div>
+        <p class="footer-copy">© <span id="year">2026</span> <span data-brand>Cᵢᵢd ₑdᵢₜz</span>. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/projetos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

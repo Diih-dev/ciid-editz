@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Text Animator">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1020"/>
+      <stop offset=".55" stop-color="#12162a"/>
+      <stop offset="1" stop-color="#1a1030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset=".55" stop-color="#6d8bff"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#6d8bff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#6d8bff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0v60" fill="none" stroke="#ffffff" stroke-opacity=".04"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <ellipse cx="860" cy="280" rx="420" ry="320" fill="url(#glow)" filter="url(#blur)"/>
+
+  <!-- painel -->
+  <rect x="96" y="132" width="620" height="448" rx="24" fill="#0b1020" stroke="#6d8bff" stroke-opacity=".24"/>
+  <rect x="96" y="132" width="620" height="54" rx="24" fill="#ffffff" opacity=".035"/>
+  <rect x="96" y="164" width="620" height="22" fill="#ffffff" opacity=".02"/>
+  <circle cx="128" cy="159" r="5" fill="#6d8bff"/>
+  <circle cx="146" cy="159" r="5" fill="#ffffff" opacity=".18"/>
+  <circle cx="164" cy="159" r="5" fill="#ffffff" opacity=".1"/>
+  <rect x="190" y="152" width="128" height="13" rx="6" fill="#ffffff" opacity=".2"/>
+  <rect x="590" y="147" width="96" height="24" rx="12" fill="#6d8bff" opacity=".18" stroke="#6d8bff" stroke-opacity=".35"/>
+  <text x="638" y="163" text-anchor="middle" fill="#c7d6ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">PREVIEW</text>
+
+  <!-- abas -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13">
+    <rect x="126" y="206" width="72" height="28" rx="14" fill="url(#accent)"/>
+    <text x="162" y="224" text-anchor="middle" fill="#101425" font-weight="700">Todos</text>
+    <rect x="206" y="206" width="48" height="28" rx="14" fill="#ffffff" opacity=".06"/>
+    <text x="230" y="224" text-anchor="middle" fill="#ffffff" fill-opacity=".65">In</text>
+    <rect x="262" y="206" width="54" height="28" rx="14" fill="#ffffff" opacity=".06"/>
+    <text x="289" y="224" text-anchor="middle" fill="#ffffff" fill-opacity=".65">Out</text>
+    <rect x="324" y="206" width="72" height="28" rx="14" fill="#ffffff" opacity=".06"/>
+    <text x="360" y="224" text-anchor="middle" fill="#ffffff" fill-opacity=".65">Ambos</text>
+    <rect x="404" y="206" width="64" height="28" rx="14" fill="#ffffff" opacity=".06"/>
+    <text x="436" y="224" text-anchor="middle" fill="#ffffff" fill-opacity=".65">Loops</text>
+  </g>
+
+  <!-- cards de preset -->
+  <g>
+    <rect x="126" y="254" width="168" height="118" rx="12" fill="#171c30" stroke="#6d8bff" stroke-opacity=".45"/>
+    <rect x="126" y="254" width="168" height="68" rx="12" fill="#0f1426"/>
+    <rect x="126" y="310" width="168" height="12" fill="#0f1426"/>
+    <text x="210" y="300" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="4">TEXTO</text>
+    <rect x="140" y="336" width="84" height="10" rx="5" fill="#ffffff" opacity=".24"/>
+    <rect x="140" y="352" width="56" height="7" rx="3" fill="#7dd3fc" opacity=".6"/>
+
+    <rect x="308" y="254" width="168" height="118" rx="12" fill="#171c30" stroke="#ffffff" stroke-opacity=".08"/>
+    <rect x="308" y="254" width="168" height="68" rx="12" fill="#0f1426"/>
+    <rect x="308" y="310" width="168" height="12" fill="#0f1426"/>
+    <text x="392" y="306" text-anchor="middle" fill="#ffffff" fill-opacity=".55" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3">SLIDE</text>
+    <rect x="322" y="336" width="76" height="10" rx="5" fill="#ffffff" opacity=".18"/>
+    <rect x="322" y="352" width="48" height="7" rx="3" fill="#ffffff" opacity=".12"/>
+
+    <rect x="490" y="254" width="168" height="118" rx="12" fill="#171c30" stroke="#ffffff" stroke-opacity=".08"/>
+    <rect x="490" y="254" width="168" height="68" rx="12" fill="#0f1426"/>
+    <rect x="490" y="310" width="168" height="12" fill="#0f1426"/>
+    <text x="574" y="296" text-anchor="middle" fill="#ffffff" fill-opacity=".45" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="6">WAVE</text>
+    <rect x="504" y="336" width="64" height="10" rx="5" fill="#ffffff" opacity=".18"/>
+    <rect x="504" y="352" width="42" height="7" rx="3" fill="#ffffff" opacity=".12"/>
+  </g>
+
+  <!-- linha inferior / controles -->
+  <rect x="126" y="400" width="260" height="10" rx="5" fill="#ffffff" opacity=".08"/>
+  <rect x="126" y="400" width="150" height="10" rx="5" fill="url(#accent)"/>
+  <circle cx="276" cy="405" r="8" fill="#dbe6ff"/>
+  <rect x="126" y="430" width="120" height="10" rx="5" fill="#ffffff" opacity=".08"/>
+  <rect x="126" y="430" width="60" height="10" rx="5" fill="#7dd3fc" opacity=".8"/>
+  <circle cx="186" cy="435" r="8" fill="#dbe6ff"/>
+  <rect x="430" y="452" width="110" height="38" rx="10" fill="#ffffff" opacity=".06" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="485" y="476" text-anchor="middle" fill="#ffffff" fill-opacity=".7" font-family="Segoe UI, Arial, sans-serif" font-size="14">Limpar TX_</text>
+  <rect x="552" y="452" width="134" height="38" rx="10" fill="url(#accent)"/>
+  <text x="619" y="476" text-anchor="middle" fill="#101425" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Aplicar preset</text>
+
+  <!-- letras animadas fora do painel -->
+  <g font-family="Space Grotesk, Segoe UI, Arial, sans-serif" font-weight="700">
+    <text x="800" y="280" fill="#ffffff" fill-opacity=".18" font-size="118">A</text>
+    <text x="876" y="250" fill="#ffffff" fill-opacity=".35" font-size="118">n</text>
+    <text x="944" y="228" fill="url(#accent)" font-size="118">i</text>
+    <text x="978" y="252" fill="#ffffff" fill-opacity=".72" font-size="118">m</text>
+    <text x="1082" y="286" fill="#ffffff" fill-opacity=".28" font-size="118">a</text>
+    <path d="M808 330c70-50 150-70 280-20" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <circle cx="808" cy="330" r="6" fill="#7dd3fc"/>
+    <circle cx="948" cy="286" r="7" fill="#a5b4fc"/>
+    <circle cx="1088" cy="310" r="6" fill="#c084fc"/>
+  </g>
+
+  <g font-family="Space Grotesk, Segoe UI, sans-serif">
+    <text x="72" y="646" fill="#ffffff" fill-opacity=".94" font-size="40" font-weight="700" letter-spacing="2">TEXT ANIMATOR</text>
+    <text x="74" y="684" fill="#ffffff" fill-opacity=".42" font-size="17" letter-spacing="5">TEXT PRESETS ? CEP PANEL</text>
+  </g>
+</svg>

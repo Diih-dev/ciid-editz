@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Presets Watch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071417"/>
+      <stop offset=".6" stop-color="#081b1c"/>
+      <stop offset="1" stop-color="#0b2a27"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#34e0c8" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#34e0c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34e0c8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#34e0c8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0v60" fill="none" stroke="#ffffff" stroke-opacity=".04"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="50"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <ellipse cx="900" cy="330" rx="360" ry="330" fill="url(#glow)" filter="url(#blur)"/>
+
+  <g fill="none" stroke="#34e0c8" stroke-opacity=".16">
+    <circle cx="905" cy="330" r="90"/>
+    <circle cx="905" cy="330" r="160"/>
+    <circle cx="905" cy="330" r="230"/>
+    <path d="M675 330h460M905 100v460"/>
+  </g>
+  <path d="M905 330 905 100a230 230 0 0 1 200 116z" fill="url(#sweep)"/>
+  <g fill="#34e0c8">
+    <circle cx="905" cy="330" r="7"/>
+    <circle cx="1024" cy="221" r="5" opacity=".8"/>
+    <circle cx="975" cy="470" r="4" opacity=".6"/>
+    <circle cx="760" cy="390" r="4" opacity=".5"/>
+  </g>
+
+  <g>
+    <rect x="110" y="170" width="580" height="410" rx="28" fill="#051012" stroke="#34e0c8" stroke-opacity=".24"/>
+    <rect x="110" y="170" width="580" height="56" rx="28" fill="#ffffff" opacity=".035"/>
+    <circle cx="150" cy="198" r="6" fill="#34e0c8"/>
+    <rect x="168" y="191" width="140" height="12" rx="6" fill="#ffffff" opacity=".2"/>
+    <rect x="612" y="193" width="40" height="10" rx="5" fill="#34e0c8" opacity=".55"/>
+
+    <g>
+      <rect x="142" y="252" width="38" height="38" rx="10" fill="#34e0c8" opacity=".12" stroke="#34e0c8" stroke-opacity=".28"/>
+      <text x="151" y="277" fill="#34e0c8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">ffx</text>
+      <rect x="198" y="258" width="250" height="11" rx="5" fill="#ffffff" opacity=".18"/>
+      <rect x="198" y="277" width="150" height="8" rx="4" fill="#ffffff" opacity=".08"/>
+      <circle cx="640" cy="270" r="5" fill="#34e0c8" opacity=".85"/>
+    </g>
+    <g>
+      <rect x="142" y="318" width="38" height="38" rx="10" fill="#34e0c8" opacity=".12" stroke="#34e0c8" stroke-opacity=".28"/>
+      <text x="151" y="343" fill="#34e0c8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">ffx</text>
+      <rect x="198" y="324" width="200" height="11" rx="5" fill="#ffffff" opacity=".16"/>
+      <rect x="198" y="343" width="120" height="8" rx="4" fill="#ffffff" opacity=".07"/>
+      <circle cx="640" cy="336" r="5" fill="#34e0c8" opacity=".5"/>
+    </g>
+    <g>
+      <rect x="142" y="384" width="38" height="38" rx="10" fill="#34e0c8" opacity=".12" stroke="#34e0c8" stroke-opacity=".28"/>
+      <text x="151" y="409" fill="#34e0c8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">ffx</text>
+      <rect x="198" y="390" width="280" height="11" rx="5" fill="#ffffff" opacity=".18"/>
+      <rect x="198" y="409" width="170" height="8" rx="4" fill="#ffffff" opacity=".08"/>
+      <circle cx="640" cy="402" r="5" fill="#34e0c8" opacity=".85"/>
+    </g>
+    <g>
+      <rect x="142" y="450" width="38" height="38" rx="10" fill="#34e0c8" opacity=".12" stroke="#34e0c8" stroke-opacity=".28"/>
+      <text x="151" y="475" fill="#34e0c8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">ffx</text>
+      <rect x="198" y="456" width="220" height="11" rx="5" fill="#ffffff" opacity=".14"/>
+      <rect x="198" y="475" width="130" height="8" rx="4" fill="#ffffff" opacity=".06"/>
+      <circle cx="640" cy="468" r="5" fill="#34e0c8" opacity=".5"/>
+    </g>
+
+    <g opacity=".9">
+      <circle cx="520" cy="198" r="4" fill="#34e0c8"/>
+      <circle cx="538" cy="198" r="4" fill="#34e0c8" opacity=".5"/>
+      <circle cx="556" cy="198" r="4" fill="#34e0c8" opacity=".25"/>
+    </g>
+  </g>
+
+  <g font-family="Space Grotesk, Segoe UI, sans-serif">
+    <text x="72" y="646" fill="#ffffff" fill-opacity=".94" font-size="40" font-weight="700" letter-spacing="2">PRESETS WATCH</text>
+    <text x="74" y="684" fill="#ffffff" fill-opacity=".42" font-size="17" letter-spacing="5">REAL-TIME .FFX SYNC</text>
+  </g>
+</svg>

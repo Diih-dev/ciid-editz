@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada — Cᵢᵢd ₑdᵢₜz</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #08080d;
+      --text: #f3f4f8;
+      --muted: #a1a6bb;
+      --line: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(700px 500px at 80% -10%, rgba(255, 61, 90, 0.16), transparent 62%),
+        radial-gradient(700px 500px at 0% 100%, rgba(124, 92, 255, 0.12), transparent 62%);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 520px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 48px;
+      color: var(--text);
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff6b3d, #ff2d55);
+      box-shadow: 0 6px 20px rgba(255, 61, 90, 0.35);
+    }
+    .mark svg { width: 20px; height: 20px; }
+    .code {
+      margin: 0;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      font-size: clamp(5rem, 18vw, 8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(100deg, #ff9a4d, #ff2d55 60%, #ff6b9d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1 {
+      margin: 18px 0 10px;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0 0 28px; color: var(--muted); line-height: 1.7; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff6b3d, #ff2d55);
+      color: #190708;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      box-shadow: 0 10px 32px rgba(255, 61, 90, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255, 61, 90, 0.38); }
+    .en { margin: 34px 0 0; font-size: 0.8rem; color: #71768a; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 2 4 14h6.6L9.5 22 20 9.5h-6.8L13.5 2Z" fill="currentColor"/></svg>
+      </span>
+      Cᵢᵢd ₑdᵢₜz
+    </a>
+    <p class="code">404</p>
+    <h1>Página não encontrada</h1>
+    <p>O endereço que você abriu não existe ou foi movido.</p>
+    <a class="btn" href="/">Voltar ao início</a>
+    <p class="en">Page not found · <a href="/" style="color: inherit">Back to home</a></p>
+  </main>
+</body>
+</html>
