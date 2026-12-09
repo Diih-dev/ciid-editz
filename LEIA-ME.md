@@ -124,18 +124,10 @@ o build terminar. Ele lê o token de `%USERPROFILE%\.github-token`.
 - A pasta `site/admin/`, se existir, não é publicada.
 - Para usar domínio próprio: **Settings → Pages → Custom domain** no repositório.
 
-### Netlify (opcional / legado)
+### Netlify (desativado)
 
-O endereço antigo <https://ciid-editz.netlify.app> continua no ar, mas novos
-deploys estão bloqueados enquanto a conta não tiver créditos. Se quiser voltar
-a publicar lá, rode:
-
-```powershell
-.\publicar-netlify.ps1
-```
-
-Ele lê o token de `%USERPROFILE%\.netlify-token` e usa o `netlify.toml`
-(cabeçalhos de segurança). Essa etapa é opcional.
+O site antigo em `ciid-editz.netlify.app` foi apagado em 09/12/2026. Hoje o
+projeto publica somente no GitHub Pages, com `.\publicar.ps1`.
 
 ### Opção — Vercel
 
@@ -176,7 +168,6 @@ Extras: `-Simular` mostra o que seria feito sem alterar nada; `-NaoPublicar` par
 site/
 ├─ index.html              ← estrutura das páginas
 ├─ 404.html                ← página "não encontrado" (GitHub Pages usa automático)
-├─ netlify.toml            ← cabeçalhos de segurança (só Netlify, opcional)
 ├─ .nojekyll               ← desativa o Jekyll no GitHub Pages
 ├─ robots.txt              ← permite indexação por buscadores
 ├─ LEIA-ME.md              ← este guia
