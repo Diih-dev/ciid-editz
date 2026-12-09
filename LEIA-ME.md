@@ -1,6 +1,7 @@
 # Portfólio — guia rápido
 
-**Publicado em:** <https://ciid-editz.netlify.app>
+**Publicado em:** <https://ciid-editz.netlify.app>  
+**Espelho (GitHub Pages):** <https://diih-dev.github.io/ciid-editz/>
 
 Site estático (HTML + CSS + JavaScript puros), sem instalação e sem build.
 Todo o conteúdo fica em **`data/projetos.js`** — você adiciona um projeto ali e ele aparece no site.
@@ -131,6 +132,18 @@ Para isso funcionar ele lê o token em `%USERPROFILE%\.netlify-token` (criado em
 
 **Sem o script:** no painel do Netlify, abra o projeto `ciid-editz` → aba **Deploys** → arraste o `site-publish.zip` (ou a pasta `site`) na área de upload.
 
+> Se o Netlify recusar o envio por limite de créditos da conta, use o espelho do GitHub Pages abaixo.
+
+### Atualizar o espelho (GitHub Pages)
+
+O espelho fica em <https://diih-dev.github.io/ciid-editz/> e usa o repositório `Diih-dev/ciid-editz`. Para atualizar:
+
+```powershell
+.\publicar-github.ps1
+```
+
+O script copia o conteúdo de `site` para o repositório, faz commit e envia. O GitHub Pages republica sozinho em ~1 minuto. Ele lê o token de `%USERPROFILE%\.github-token`.
+
 ### Opção 2 — Vercel
 
 Instale a CLI e rode dentro de `site`:
@@ -141,10 +154,9 @@ npx vercel
 
 ### Opção 3 — GitHub Pages
 
-1. Crie um repositório e envie o **conteúdo** de `site` (ou a pasta toda, se usar a raiz).
-2. Em **Settings → Pages**, selecione a branch `main` e a pasta `/root` (ou `/docs`).
-3. O site fica em `https://seuusuario.github.io/nome-do-repo/`.
-4. Se publicar em subpasta, os caminhos relativos atuais já funcionam.
+O espelho já está publicado em <https://diih-dev.github.io/ciid-editz/> usando o repositório `Diih-dev/ciid-editz` (branch `main`, pasta raiz).
+
+Para atualizar, rode `.\publicar-github.ps1` na pasta do projeto. Se quiser publicar em outro lugar, os caminhos relativos atuais já funcionam em subpasta.
 
 ### Arquivos grandes
 
