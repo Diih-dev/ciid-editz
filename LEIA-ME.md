@@ -1,7 +1,6 @@
 # Portfólio — guia rápido
 
-**Publicado em:** <https://ciid-editz.netlify.app>  
-**Espelho (GitHub Pages):** <https://diih-dev.github.io/ciid-editz/>
+**Publicado em:** <https://diih-dev.github.io/ciid-editz/>
 
 Site estático (HTML + CSS + JavaScript puros), sem instalação e sem build.
 Todo o conteúdo fica em **`data/projetos.js`** — você adiciona um projeto ali e ele aparece no site.
@@ -103,60 +102,48 @@ arquivos/Label-Studio-v1.0.0.zip
 - Com “reduzir movimento” ativado, fica só a capa estática.
 - Sem o campo `video`, o card continua usando a capa com a animação suave.
 
-## Publicar na internet (grátis)
+## Publicar na internet (GitHub Pages)
 
 O site é só uma pasta de arquivos; qualquer hospedagem estática funciona.
+O endereço oficial é <https://diih-dev.github.io/ciid-editz/>, servido pelo
+repositório `Diih-dev/ciid-editz` (branch `main`, pasta raiz).
 
-### Opção 1 — Netlify Drop (mais fácil)
+### Atualizar o site publicado
 
-1. Acesse <https://app.netlify.com/drop> e faça login (conta grátis).
-2. Arraste a pasta **`site`** (ou o arquivo `site-publish.zip` que preparei na pasta do projeto) para a área indicada.
-3. Pronto: você recebe um endereço tipo `nome-aleatorio.netlify.app` com HTTPS.
-4. Para trocar o nome: **Site configuration → Site details → Change site name** (ex.: `ciid-editz.netlify.app`).
-5. Para usar domínio próprio: **Site configuration → Domain management → Add a domain**.
-6. Para atualizar depois: volte ao painel do site, abra **Deploys** e arraste a pasta/ZIP de novo.
-
-### Atualizar o site publicado (já está no ar)
-
-Endereço atual: <https://ciid-editz.netlify.app>
-
-**Jeito mais rápido (Windows):** na pasta do projeto, rode:
+Na pasta do projeto, rode:
 
 ```powershell
 .\publicar.ps1
 ```
 
-O script recria o `site-publish.zip` e envia para o Netlify automaticamente, mostrando o link no final.
+O script copia o conteúdo de `site` para o repositório, faz commit e envia.
+O GitHub Pages republica sozinho em cerca de 1 minuto e o script avisa quando
+o build terminar. Ele lê o token de `%USERPROFILE%\.github-token`.
 
-Para isso funcionar ele lê o token em `%USERPROFILE%\.netlify-token` (criado em **User settings → Applications → Personal access tokens**). O token atual expira em **08/12/2026** — depois disso, gere outro e substitua o conteúdo do arquivo.
+- O `.nojekyll` (já incluído) faz o GitHub Pages servir os arquivos como estão.
+- A pasta `site/admin/`, se existir, não é publicada.
+- Para usar domínio próprio: **Settings → Pages → Custom domain** no repositório.
 
-**Sem o script:** no painel do Netlify, abra o projeto `ciid-editz` → aba **Deploys** → arraste o `site-publish.zip` (ou a pasta `site`) na área de upload.
+### Netlify (opcional / legado)
 
-> Se o Netlify recusar o envio por limite de créditos da conta, use o espelho do GitHub Pages abaixo.
-
-### Atualizar o espelho (GitHub Pages)
-
-O espelho fica em <https://diih-dev.github.io/ciid-editz/> e usa o repositório `Diih-dev/ciid-editz`. Para atualizar:
+O endereço antigo <https://ciid-editz.netlify.app> continua no ar, mas novos
+deploys estão bloqueados enquanto a conta não tiver créditos. Se quiser voltar
+a publicar lá, rode:
 
 ```powershell
-.\publicar-github.ps1
+.\publicar-netlify.ps1
 ```
 
-O script copia o conteúdo de `site` para o repositório, faz commit e envia. O GitHub Pages republica sozinho em ~1 minuto. Ele lê o token de `%USERPROFILE%\.github-token`.
+Ele lê o token de `%USERPROFILE%\.netlify-token` e usa o `netlify.toml`
+(cabeçalhos de segurança). Essa etapa é opcional.
 
-### Opção 2 — Vercel
+### Opção — Vercel
 
 Instale a CLI e rode dentro de `site`:
 
 ```powershell
 npx vercel
 ```
-
-### Opção 3 — GitHub Pages
-
-O espelho já está publicado em <https://diih-dev.github.io/ciid-editz/> usando o repositório `Diih-dev/ciid-editz` (branch `main`, pasta raiz).
-
-Para atualizar, rode `.\publicar-github.ps1` na pasta do projeto. Se quiser publicar em outro lugar, os caminhos relativos atuais já funcionam em subpasta.
 
 ### Arquivos grandes
 
@@ -173,7 +160,7 @@ Para publicar uma versão nova:
 .\novo-release.ps1 -Versao 0.3 -Arquivo "SmartRender Pack v0.3 Setup.exe"
 ```
 
-O script cria a tag/release `v0.3` no GitHub, envia o instalador, atualiza o `versao`, os links e o tamanho em `data/projetos.js` e publica o site no Netlify. Na primeira vez ele pede para autorizar o GitHub pelo navegador e salva o acesso em `%USERPROFILE%\.github-token`.
+O script cria a tag/release `v0.3` no GitHub, envia o instalador, atualiza o `versao`, os links e o tamanho em `data/projetos.js` e publica o site no GitHub Pages. Na primeira vez ele pede para autorizar o GitHub pelo navegador e salva o acesso em `%USERPROFILE%\.github-token`.
 
 Extras: `-Simular` mostra o que seria feito sem alterar nada; `-NaoPublicar` para no GitHub, sem publicar o site; `-Tag v0.3-beta` usa uma tag diferente.
 
@@ -188,8 +175,9 @@ Extras: `-Simular` mostra o que seria feito sem alterar nada; `-NaoPublicar` par
 ```
 site/
 ├─ index.html              ← estrutura das páginas
-├─ 404.html                ← página "não encontrado" (Netlify usa automático)
-├─ netlify.toml            ← cabeçalhos de segurança para o Netlify
+├─ 404.html                ← página "não encontrado" (GitHub Pages usa automático)
+├─ netlify.toml            ← cabeçalhos de segurança (só Netlify, opcional)
+├─ .nojekyll               ← desativa o Jekyll no GitHub Pages
 ├─ robots.txt              ← permite indexação por buscadores
 ├─ LEIA-ME.md              ← este guia
 ├─ css/style.css           ← visual (cores, tipografia, layout)
@@ -198,6 +186,7 @@ site/
 ├─ img/
 │  ├─ favicon.svg
 │  └─ covers/              ← capas dos projetos
+├─ video/                  ← previews em MP4 (opcional)
 └─ arquivos/               ← downloads (.jsx, .zip, guias)
 ```
 
