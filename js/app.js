@@ -354,8 +354,10 @@
 
   function renderHeroStack() {
     if (!els.heroStack) return;
-    els.heroStack.innerHTML = sortedProjects().slice(0, 3).map(function (p) {
-      return '<div class="stack-card"><img src="' + esc(p.capa) + '" alt="" loading="eager" width="1200" height="750">' +
+    els.heroStack.innerHTML = sortedProjects().slice(0, 3).map(function (p, i) {
+      var loading = i === 0 ? "eager" : "lazy";
+      var fetch = i === 0 ? ' fetchpriority="high"' : "";
+      return '<div class="stack-card"><img src="' + esc(p.capa) + '" alt="" loading="' + loading + '" decoding="async"' + fetch + ' width="1200" height="750">' +
         "<span>" + esc(tx(p.titulo)) + "</span></div>";
     }).join("");
   }
@@ -490,7 +492,7 @@
         "<span>" + esc(t("detail.back")) + "</span></a>" +
       '<div class="detail-hero">' +
         '<div class="detail-cover reveal' + (p.video ? " has-video" : "") + '">' +
-          '<img src="' + esc(p.capa) + '" alt="" width="1200" height="750">' +
+          '<img src="' + esc(p.capa) + '" alt="" width="1200" height="750" decoding="async" fetchpriority="high">' +
           (p.video ? '<video class="detail-video" muted loop playsinline preload="metadata" poster="' + esc(p.capa) +
             '" aria-hidden="true" tabindex="-1"><source src="' + esc(p.video) + '" type="video/mp4"></video>' : "") +
         "</div>" +
@@ -521,7 +523,7 @@
         '<span class="next-text"><span class="next-label">' + esc(t("detail.next")) +
           '</span><span class="next-name">' + esc(tx(next.titulo)) + "</span></span>" +
         '<span class="next-side"><span class="next-thumb"><img src="' + esc(next.capa) +
-          '" alt="" loading="lazy"></span><span class="icon">' + icons.arrow + "</span></span>" +
+          '" alt="" loading="lazy" decoding="async" width="1200" height="750"></span><span class="icon">' + icons.arrow + "</span></span>" +
       "</a>" +
     "</div>";
   }
@@ -798,7 +800,10 @@
       queueScrollEffects();
     }, { passive: true });
 
-    window.addEventListener("resize", queueScrollEffects, { passive: true });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720) closeMenu();
+      queueScrollEffects();
+    }, { passive: true });
 
     if (els.menuToggle) {
       els.menuToggle.addEventListener("click", function () {
@@ -813,6 +818,12 @@
         if (event.target.closest("a")) closeMenu();
       });
     }
+
+    document.addEventListener("click", function (event) {
+      if (!els.header || !els.header.classList.contains("nav-open")) return;
+      if (els.header.contains(event.target)) return;
+      closeMenu();
+    });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeMenu();
