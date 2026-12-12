@@ -353,6 +353,56 @@ window.PROJETOS = [
       },
     ],
   },
+,
+  {
+    id: "contador-ae",
+    titulo: { pt: "Contador AE", en: "Contador AE" },
+    categoria: "scripts",
+    ano: 2026,
+    versao: "1.4.1",
+    destaque: false,
+    capa: "img/covers/contador-ae.svg",
+    resumo: {
+      pt: "Painel ScriptUI para criar contadores animados em camadas de texto no After Effects: n?mero, dinheiro ou tempo.",
+      en: "A ScriptUI panel to create animated counters on After Effects text layers: number, money or time.",
+    },
+    descricao: {
+      pt: [
+        "Contador AE (v1.4.1) ? um painel ScriptUI dock?vel que cria ou atualiza um contador animado em uma camada de texto. Voc? define o valor inicial, o valor final e a dura??o, e o script anima tudo automaticamente.",
+        "Funciona em tr?s modos: n?mero, dinheiro e tempo (segundos ou HH:MM:SS), com prefixo/sufixo e formata??o. A anima??o ? gerada por express?o com um controle deslizante, ent?o fica f?cil ajustar depois.",
+      ],
+      en: [
+        "Contador AE (v1.4.1) is a dockable ScriptUI panel that creates or updates an animated counter on a text layer. You set the start value, end value and duration, and the script animates it automatically.",
+        "It works in three modes: number, money and time (seconds or HH:MM:SS), with prefix/suffix and formatting. The animation is driven by an expression with a slider control, so it's easy to tweak later.",
+      ],
+    },
+    recursos: {
+      pt: [
+        "Modos n?mero, dinheiro e tempo (MM:SS / HH:MM:SS)",
+        "Anima por express?o com controle deslizante (f?cil de ajustar)",
+        "Prefixo, sufixo e separadores decimais/milhar",
+        "Cria a camada de texto ou atualiza a selecionada",
+        "Bot?o para inverter o intervalo",
+        "Painel dock?vel (ScriptUI), compat?vel com After Effects",
+      ],
+      en: [
+        "Number, money and time modes (MM:SS / HH:MM:SS)",
+        "Expression-driven animation with a slider control (easy to tweak)",
+        "Prefix, suffix and decimal/thousands separators",
+        "Creates a text layer or updates the selected one",
+        "Button to reverse the range",
+        "Dockable ScriptUI panel, compatible with After Effects",
+      ],
+    },
+    tags: ["After Effects", "ExtendScript", "ScriptUI", "Texto"],
+    links: [
+      {
+        tipo: "download",
+        url: "arquivos/ContadorAE.jsx",
+        rotulo: { pt: "Baixar script (.jsx)", en: "Download script (.jsx)" },
+      },
+    ],
+  },
   {
     id: "smartprecomp",
     titulo: { pt: "SmartPreComp", en: "SmartPreComp" },
