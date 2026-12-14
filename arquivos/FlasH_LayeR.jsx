@@ -1,6 +1,6 @@
 /*
  * FlasH LayeR
- * Versao 2.12
+ * Versao 2.13
  *
  * Script para After Effects CC 2014 (13.0) ate versoes atuais.
  * Usa apenas APIs ExtendScript antigas, sem recursos modernos de JavaScript.
@@ -8,7 +8,7 @@
  * Funcoes:
  *  - Criar camada Null controladora, com opcao de parentear as selecionadas
  *  - Criar um Null para cada camada selecionada
- *  - Criar camera 3D, solido e ajuste
+ *  - Criar solido e ajuste
  *  - Selecionar todas as camadas da composicao ativa
  *
  * Instalacao:
@@ -22,7 +22,7 @@
 (function (thisObj) {
 
     var SCRIPT_TITLE = "FlasH LayeR";
-    var VERSION = "2.12";
+    var VERSION = "2.13";
 
     // ---------------------------------------------------------------
     // Idiomas / Languages / Idiomas
@@ -36,20 +36,17 @@
             noComp: "(nenhuma)",
             createLayers: "CRIAR CAMADAS",
             nullBtn: "+ Null",
-            cameraBtn: "+ Camera 3D",
             solidBtn: "+ Solido",
             adjustBtn: "+ Ajuste",
             parentChk: "Parentear ao novo Null",
             selectAll: "Selecionar todas as camadas",
             langLabel: "Idioma",
             tipNull: "Cria Nulls na posicao da selecao, logo acima das camadas. Uma selecionada: 1 Null. Varias: 1 por camada. Nenhuma: centro da comp.",
-            tipCamera: "Cria uma camera 3D centralizada na comp, logo acima da selecao.",
             tipSolid: "Cria um solido do tamanho da comp, logo acima da selecao.",
             tipAdjust: "Cria uma camada de ajuste do tamanho da comp, logo acima da selecao.",
             tipParent: "Se marcado, as camadas sao parenteadas aos Nulls criados.",
             tipSelectAll: "Seleciona todas as camadas da comp ativa.",
             tipLang: "Idioma da interface.",
-            layerCamera: "Camera 3D",
             layerSolid: "Solido",
             layerAdjust: "Ajuste",
             errProject: "Abra um projeto primeiro.",
@@ -67,20 +64,17 @@
             noComp: "(none)",
             createLayers: "CREATE LAYERS",
             nullBtn: "+ Null",
-            cameraBtn: "+ Camera 3D",
             solidBtn: "+ Solid",
             adjustBtn: "+ Adjustment",
             parentChk: "Parent to new Null",
             selectAll: "Select all layers",
             langLabel: "Language",
             tipNull: "Creates Nulls at the selection position, just above the layers. One selected: 1 Null. Several: 1 per layer. None: comp center.",
-            tipCamera: "Creates a 3D camera centered in the comp, just above the selection.",
             tipSolid: "Creates a solid matching the comp size, just above the selection.",
             tipAdjust: "Creates an adjustment layer matching the comp size, just above the selection.",
             tipParent: "When checked, layers are parented to the created Nulls.",
             tipSelectAll: "Selects all layers in the active comp.",
             tipLang: "Interface language.",
-            layerCamera: "Camera 3D",
             layerSolid: "Solid",
             layerAdjust: "Adjustment",
             errProject: "Open a project first.",
@@ -98,20 +92,17 @@
             noComp: "(ninguna)",
             createLayers: "CREAR CAPAS",
             nullBtn: "+ Null",
-            cameraBtn: "+ Camara 3D",
             solidBtn: "+ Solido",
             adjustBtn: "+ Ajuste",
             parentChk: "Vincular al nuevo Null",
             selectAll: "Seleccionar todas las capas",
             langLabel: "Idioma",
             tipNull: "Crea Nulls en la posicion de la seleccion, justo encima de las capas. Una seleccionada: 1 Null. Varias: 1 por capa. Ninguna: centro de la comp.",
-            tipCamera: "Crea una camara 3D centrada en la comp, justo encima de la seleccion.",
             tipSolid: "Crea un solido con las dimensiones de la comp, justo encima de la seleccion.",
             tipAdjust: "Crea una capa de ajuste con las dimensiones de la comp, justo encima de la seleccion.",
             tipParent: "Si esta marcado, las capas se vinculan a los Nulls creados.",
             tipSelectAll: "Selecciona todas las capas de la comp activa.",
             tipLang: "Idioma de la interfaz.",
-            layerCamera: "Camara 3D",
             layerSolid: "Solido",
             layerAdjust: "Ajuste",
             errProject: "Abra un proyecto primero.",
@@ -524,17 +515,6 @@
         }
     }
 
-    function addCameraLayer(comp) {
-        var selected = getSelectedLayers(comp);
-        var range = getRange(comp, selected);
-        var end = range.start + range.duration;
-
-        var cam = comp.layers.addCamera(t("layerCamera"), [comp.width / 2, comp.height / 2]);
-        placeNewLayer(cam, selected);
-        cam.inPoint = range.start;
-        cam.outPoint = end;
-    }
-
     function addSolidLayer(comp) {
         var selected = getSelectedLayers(comp);
         var range = getRange(comp, selected);
@@ -906,9 +886,6 @@
     var nullBtn = createRow1.add("button", undefined, t("nullBtn"));
     nullBtn.helpTip = t("tipNull");
 
-    var cameraBtn = createRow1.add("button", undefined, t("cameraBtn"));
-    cameraBtn.helpTip = t("tipCamera");
-
     var createRow2 = win.add("group");
     createRow2.alignment = ["fill", "top"];
     createRow2.alignChildren = ["fill", "fill"];
@@ -939,12 +916,6 @@
             } else {
                 addNullLayer(comp, parentChk.value);
             }
-        });
-    };
-
-    cameraBtn.onClick = function () {
-        withComp(function (comp) {
-            addCameraLayer(comp);
         });
     };
 
@@ -999,8 +970,6 @@
         createSectionLbl.text = t("createLayers");
         nullBtn.text = t("nullBtn");
         nullBtn.helpTip = t("tipNull");
-        cameraBtn.text = t("cameraBtn");
-        cameraBtn.helpTip = t("tipCamera");
         solidBtn.text = t("solidBtn");
         solidBtn.helpTip = t("tipSolid");
         adjBtn.text = t("adjustBtn");

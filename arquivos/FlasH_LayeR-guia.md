@@ -4,6 +4,8 @@ Script ExtendScript (`.jsx`) para automatizar camadas no After Effects, compatí
 
 Arquivo do script: `FlasH_LayeR.jsx`
 
+> **v2.13:** o botão `+ Camera 3D` foi removido do painel.
+
 ---
 
 ## O que ele faz
@@ -15,12 +17,11 @@ Arquivo do script: `FlasH_LayeR.jsx`
   - **Várias camadas selecionadas**: cria **1 Null por camada**, cada um na posição da sua camada e com a duração dela.
   - Se a seleção for 3D (incluindo câmeras e luzes), os Nulls também são criados em 3D.
 - **Parentear ao novo Null**: checkbox que vale para o botão Null. Marcado: as camadas são vinculadas aos Nulls criados. Desmarcado: apenas cria os Nulls, sem vínculo.
-- **Câmera 3D**: cria uma câmera 3D centralizada na comp, com duração seguindo a seleção.
 - **Sólido**: cria um sólido preto do tamanho da composição.
 - **Ajuste**: cria uma camada de ajuste.
 - **Selecionar todas**: seleciona todas as camadas da composição ativa.
 - **Comp ativa**: o painel mostra o nome e as dimensões da comp em uso e sempre executa as ações nela.
-- **Ordem na pilha**: Null, câmera, sólido e ajuste são inseridos **imediatamente acima da primeira camada selecionada** (não no topo absoluto). Sem seleção, são inseridos no topo.
+- **Ordem na pilha**: Null, sólido e ajuste são inseridos **imediatamente acima da primeira camada selecionada** (não no topo absoluto). Sem seleção, são inseridos no topo.
 - **Parent sem salto**: o Null é posicionado antes de receber os filhos, para que as camadas parenteadas não mudem de lugar. Se alguma não puder ser vinculada, o script avisa.
 
 ### Interface
@@ -82,7 +83,7 @@ Fluxo comum:
 
 - Selecionar uma ou mais camadas e clicar em **+ Null**: o botão decide automaticamente entre 1 Null ou 1 Null por camada.
 - Marcar ou desmarcar **Parentear ao novo Null** conforme necessário — a escolha fica salva para a próxima sessão.
-- Criar câmera 3D, sólido ou ajuste conforme necessário.
+- Criar sólido ou ajuste conforme necessário.
 
 ### Idiomas
 

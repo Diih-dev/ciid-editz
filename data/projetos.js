@@ -37,29 +37,29 @@ window.PROJETOS = [
     titulo: { pt: "FlasH LayeR", en: "FlasH LayeR" },
     categoria: "scripts",
     ano: 2026,
-    versao: "2.12",
+    versao: "2.13",
     destaque: true,
     capa: "img/covers/flash-layer.svg",
     video: "video/flash-layer.mp4",
     resumo: {
-      pt: "Script para After Effects que cria Nulls, câmeras 3D, sólidos e ajustes com posicionamento e duração inteligentes.",
-      en: "An After Effects script that creates nulls, 3D cameras, solids and adjustment layers with smart positioning and duration.",
+      pt: "Script para After Effects que cria Nulls, sólidos e ajustes com posicionamento e duração inteligentes.",
+      en: "An After Effects script that creates nulls, solids and adjustment layers with smart positioning and duration.",
     },
     descricao: {
       pt: [
-        "FlasH LayeR é um painel dockável em ExtendScript (v2.12), compatível do After Effects CC 2014 até as versões atuais. Ele lê a composição ativa e age nela: sem seleção, cria uma Null no centro da comp com a duração total; com uma ou várias camadas selecionadas, cria uma Null por camada, na posição exata de cada uma, logo acima na pilha e com a duração da seleção.",
-        "O parenteamento é feito sem salto: a Null é posicionada antes de receber os filhos, então nada muda de lugar. A câmera 3D segue a seleção, e o painel ainda acompanha o tema claro/escuro do After Effects, fala PT, EN e ES e guarda suas preferências entre sessões.",
+        "FlasH LayeR é um painel dockável em ExtendScript (v2.13), compatível do After Effects CC 2014 até as versões atuais. Ele lê a composição ativa e age nela: sem seleção, cria uma Null no centro da comp com a duração total; com uma ou várias camadas selecionadas, cria uma Null por camada, na posição exata de cada uma, logo acima na pilha e com a duração da seleção.",
+        "O parenteamento é feito sem salto: a Null é posicionada antes de receber os filhos, então nada muda de lugar. Sólidos e ajustes seguem a seleção, e o painel ainda acompanha o tema claro/escuro do After Effects, fala PT, EN e ES e guarda suas preferências entre sessões.",
       ],
       en: [
-        "FlasH LayeR is a dockable ExtendScript panel (v2.12) compatible with After Effects CC 2014 through current versions. It reads the active composition and works on it: with nothing selected it creates a null at the comp center with full duration; with one or more layers selected it creates one null per layer, at each layer's exact position, right above it in the stack and with the selection's duration.",
-        "Parenting happens without a jump: the null is positioned before receiving its children, so nothing moves. The 3D camera follows the selection, and the panel also matches After Effects' light/dark theme, speaks PT, EN and ES and remembers your preferences between sessions.",
+        "FlasH LayeR is a dockable ExtendScript panel (v2.13) compatible with After Effects CC 2014 through current versions. It reads the active composition and works on it: with nothing selected it creates a null at the comp center with full duration; with one or more layers selected it creates one null per layer, at each layer's exact position, right above it in the stack and with the selection's duration.",
+        "Parenting happens without a jump: the null is positioned before receiving its children, so nothing moves. Solids and adjustments follow the selection, and the panel also matches After Effects' light/dark theme, speaks PT, EN and ES and remembers your preferences between sessions.",
       ],
     },
     recursos: {
       pt: [
         "Null adaptativo: 1 para a comp ou 1 por camada selecionada",
         "Parenteamento sem salto de posição",
-        "Câmera 3D, sólido e ajuste no lugar certo da pilha",
+        "Sólido e ajuste no lugar certo da pilha",
         "Selecionar todas as camadas e exibir a comp ativa no painel",
         "Painel dockável (ScriptUI) que acompanha o tema claro/escuro do AE",
         "Três idiomas (PT, EN, ES) e preferências salvas entre sessões",
@@ -68,7 +68,7 @@ window.PROJETOS = [
       en: [
         "Adaptive null: one for the comp or one per selected layer",
         "Parenting without position jumps",
-        "3D camera, solid and adjustment in the right stack position",
+        "Solid and adjustment in the right stack position",
         "Select all layers and show the active comp in the panel",
         "Dockable ScriptUI panel that follows AE's light/dark theme",
         "Three languages (PT, EN, ES) and preferences saved between sessions",
