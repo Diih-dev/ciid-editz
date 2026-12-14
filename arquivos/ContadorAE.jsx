@@ -3,10 +3,10 @@
  * Contador simples para After Effects (ScriptUI Panel)
  * Cria/atualiza um contador animado em camada de texto.
  *
- * Instala\u00e7\u00e3o:
+ * Instalacao:
  * 1. Copie este arquivo para:
- *    Windows: C:\Program Files\Adobe\Adobe After Effects <vers\u00e3o>\Support Files\Scripts\ScriptUI Panels\
- *    macOS: /Applications/Adobe After Effects <vers\u00e3o>/Scripts/ScriptUI Panels/
+ *    Windows: C:\Program Files\Adobe\Adobe After Effects <versao>\Support Files\Scripts\ScriptUI Panels\
+ *    macOS: /Applications/Adobe After Effects <versao>/Scripts/ScriptUI Panels/
  * 2. (Opcional) Edit > Preferences > Scripting & Expressions
  *    - Ative "Allow Scripts to Write Files and Access Network"
  * 3. Reinicie o After Effects e abra em: Window > ContadorAE.jsx
@@ -232,7 +232,7 @@
         suffixInput.characters = 10;
         suffixInput.helpTip = "Ex.: %, km, pts, s";
 
-        // Bot\u00f5es
+        // Botoes
         var btnRow = win.add("group");
         btnRow.orientation = "row";
         btnRow.alignChildren = ["fill", "center"];
@@ -253,7 +253,7 @@
             if (t === 1) { // Dinheiro
                 if (String(prefixInput.text).replace(/^\s+|\s+$/g, "") === "") prefixInput.text = "R$ ";
                 if (String(startInput.text) === "0" && String(endInput.text) === "100") endInput.text = "1234,56";
-            } else if (t === 0) { // N\u00famero
+            } else if (t === 0) { // Numero
                 if (String(prefixInput.text) === "R$ " && String(suffixInput.text) === "") prefixInput.text = "";
             } else if (t === 2) { // Tempo
                 if (String(endInput.text) === "100" || String(endInput.text) === "1234,56") endInput.text = "90";
@@ -302,7 +302,7 @@
             var thou = (isMoney || Math.abs(endVal) >= 10000) ? "." : "";
             var decSep = ",";
 
-            // Se o usu\u00e1rio digitou n\u00famero com ponto decimal (ex.: 12.5) e n\u00e3o \u00e9 dinheiro, mostra decimal
+            // Se o usuario digitou numero com ponto decimal (ex.: 12.5) e nao e dinheiro, mostra decimal
             if (!isMoney && !isTime) {
                 var sRaw = String(endRaw).replace(/^\s+|\s+$/g, "");
                 if (sRaw.indexOf(",") !== -1 || sRaw.indexOf(".") !== -1) {
@@ -336,7 +336,7 @@
                 sliderProp.setValueAtTime(0, startVal);
                 sliderProp.setValueAtTime(dur, endVal);
 
-                // Suaviza\u00e7\u00e3o padr\u00e3o
+                // Suavizacao padrao
                 var e1 = new KeyframeEase(0, 33.333);
                 var e2 = new KeyframeEase(0, 33.333);
                 sliderProp.setTemporalEaseAtKey(1, [e1], [e2]);
