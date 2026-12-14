@@ -1,12 +1,12 @@
-﻿﻿/*
+/*
  * ContadorAE.jsx
  * Contador simples para After Effects (ScriptUI Panel)
  * Cria/atualiza um contador animado em camada de texto.
  *
- * Instalação:
+ * Instala\u00e7\u00e3o:
  * 1. Copie este arquivo para:
- *    Windows: C:\Program Files\Adobe\Adobe After Effects <versão>\Support Files\Scripts\ScriptUI Panels\
- *    macOS: /Applications/Adobe After Effects <versão>/Scripts/ScriptUI Panels/
+ *    Windows: C:\Program Files\Adobe\Adobe After Effects <vers\u00e3o>\Support Files\Scripts\ScriptUI Panels\
+ *    macOS: /Applications/Adobe After Effects <vers\u00e3o>/Scripts/ScriptUI Panels/
  * 2. (Opcional) Edit > Preferences > Scripting & Expressions
  *    - Ative "Allow Scripts to Write Files and Access Network"
  * 3. Reinicie o After Effects e abra em: Window > ContadorAE.jsx
@@ -16,7 +16,7 @@
     "use strict";
 
     var SCRIPT_NAME = "Contador AE";
-    var SCRIPT_VERSION = "1.4.1";
+    var SCRIPT_VERSION = "1.4.2";
 
     function parseNumberInput(str) {
         if (str === null || str === undefined) return NaN;
@@ -176,7 +176,7 @@
         typeRow.orientation = "row";
         typeRow.alignChildren = ["left", "center"];
         typeRow.add("statictext", undefined, "Tipo:");
-        var typeDrop = typeRow.add("dropdownlist", undefined, ["Número", "Dinheiro", "Tempo"]);
+        var typeDrop = typeRow.add("dropdownlist", undefined, ["N\u00famero", "Dinheiro", "Tempo"]);
         typeDrop.selection = 0;
         typeDrop.preferredSize.width = 180;
 
@@ -196,14 +196,14 @@
         var rowEnd = valPanel.add("group");
         rowEnd.orientation = "row";
         rowEnd.alignChildren = ["left", "center"];
-        rowEnd.add("statictext", undefined, "Até:");
+        rowEnd.add("statictext", undefined, "At\u00e9:");
         var endInput = rowEnd.add("edittext", undefined, "100");
         endInput.characters = 12;
 
         var rowDur = valPanel.add("group");
         rowDur.orientation = "row";
         rowDur.alignChildren = ["left", "center"];
-        rowDur.add("statictext", undefined, "Duração (s):");
+        rowDur.add("statictext", undefined, "Dura\u00e7\u00e3o (s):");
         var durInput = rowDur.add("edittext", undefined, "2");
         durInput.characters = 8;
 
@@ -232,7 +232,7 @@
         suffixInput.characters = 10;
         suffixInput.helpTip = "Ex.: %, km, pts, s";
 
-        // Botões
+        // Bot\u00f5es
         var btnRow = win.add("group");
         btnRow.orientation = "row";
         btnRow.alignChildren = ["fill", "center"];
@@ -253,7 +253,7 @@
             if (t === 1) { // Dinheiro
                 if (String(prefixInput.text).replace(/^\s+|\s+$/g, "") === "") prefixInput.text = "R$ ";
                 if (String(startInput.text) === "0" && String(endInput.text) === "100") endInput.text = "1234,56";
-            } else if (t === 0) { // Número
+            } else if (t === 0) { // N\u00famero
                 if (String(prefixInput.text) === "R$ " && String(suffixInput.text) === "") prefixInput.text = "";
             } else if (t === 2) { // Tempo
                 if (String(endInput.text) === "100" || String(endInput.text) === "1234,56") endInput.text = "90";
@@ -264,8 +264,8 @@
         function applyCounter() {
             var comp = getActiveComp();
             if (!comp) {
-                alert("Abra uma composição ativa antes de criar o contador.");
-                setStatus("Nenhuma composição ativa.");
+                alert("Abra uma composi\u00e7\u00e3o ativa antes de criar o contador.");
+                setStatus("Nenhuma composi\u00e7\u00e3o ativa.");
                 return;
             }
 
@@ -278,7 +278,7 @@
             var dur = parseNumberInput(durInput.text);
 
             if (isNaN(dur) || dur <= 0) {
-                alert("A duração deve ser maior que zero.");
+                alert("A dura\u00e7\u00e3o deve ser maior que zero.");
                 return;
             }
 
@@ -292,7 +292,7 @@
             }
 
             if (isNaN(startVal) || isNaN(endVal)) {
-                alert(isTime ? "Valores de tempo inválidos. Use segundos ou HH:MM:SS." : "Valores numéricos inválidos.");
+                alert(isTime ? "Valores de tempo inv\u00e1lidos. Use segundos ou HH:MM:SS." : "Valores num\u00e9ricos inv\u00e1lidos.");
                 return;
             }
 
@@ -302,7 +302,7 @@
             var thou = (isMoney || Math.abs(endVal) >= 10000) ? "." : "";
             var decSep = ",";
 
-            // Se o usuário digitou número com ponto decimal (ex.: 12.5) e não é dinheiro, mostra decimal
+            // Se o usu\u00e1rio digitou n\u00famero com ponto decimal (ex.: 12.5) e n\u00e3o \u00e9 dinheiro, mostra decimal
             if (!isMoney && !isTime) {
                 var sRaw = String(endRaw).replace(/^\s+|\s+$/g, "");
                 if (sRaw.indexOf(",") !== -1 || sRaw.indexOf(".") !== -1) {
@@ -323,7 +323,7 @@
                 var layer = createOrGetTextLayer(comp);
                 var sourceText = layer.property("Source Text");
                 if (!sourceText) {
-                    alert("A camada selecionada não possui texto.");
+                    alert("A camada selecionada n\u00e3o possui texto.");
                     return;
                 }
 
@@ -336,7 +336,7 @@
                 sliderProp.setValueAtTime(0, startVal);
                 sliderProp.setValueAtTime(dur, endVal);
 
-                // Suavização padrão
+                // Suaviza\u00e7\u00e3o padr\u00e3o
                 var e1 = new KeyframeEase(0, 33.333);
                 var e2 = new KeyframeEase(0, 33.333);
                 sliderProp.setTemporalEaseAtKey(1, [e1], [e2]);
@@ -353,7 +353,7 @@
                 } catch (eSetText) {}
 
                 sourceText.expression = expr;
-                layer.name = isTime ? "Contador Tempo" : (isMoney ? "Contador Dinheiro" : "Contador Número");
+                layer.name = isTime ? "Contador Tempo" : (isMoney ? "Contador Dinheiro" : "Contador N\u00famero");
 
                 try {
                     for (var i = 1; i <= comp.numLayers; i++) comp.layer(i).selected = false;

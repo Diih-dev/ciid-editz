@@ -74,6 +74,7 @@ A lógica segue intacta: 2 modos, PT/EN/ES com reabertura imediata, histórico e
 - No modo **Separado**, funciona com layers em qualquer posição do stack.
 - No modo **Juntar**, aceita seleção não contígua.
 - O nome vem da layer de cima com o prefixo `PRE_` (ex.: `PRE_Título +2` para 3 layers juntadas).
+- O prefixo e o contador nunca se acumulam: usar o plugin num precomp existente mantém `PRE_Título +2`, sem virar `PRE_PRE_Título +2 +1`.
 - Outros ajustes (pasta, cor do label, abrir no viewer) ficam no bloco `CFG`.
 
 ## Compatibilidade

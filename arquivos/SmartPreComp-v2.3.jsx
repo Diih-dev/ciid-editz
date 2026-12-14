@@ -238,13 +238,25 @@
     return s.length > max ? s.substring(0, max) : s;
   }
 
+  function escapeRegExp(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
   function cleanLayerName(n) {
     n = String(n).replace(/^\s+|\s+$/g, "");
     if (CFG.stripFileExtension) {
       n = n.replace(/\.[A-Za-z0-9]{2,5}$/, "");
     }
-    n = n.replace(/[\s_\-]+$/g, "");
-    return n;
+    /* Remove contadores de precomps anteriores: "+2", "+2 +1", etc. */
+    n = n.replace(/(?:\s*\+\s*\d+)+$/, "");
+    /* Remove prefixos repetidos no inicio: PRE_PRE_Titulo -> Titulo.
+       Tambem aceita o prefixo configurado no painel (ex.: FX_FX_Titulo). */
+    var prefixos = ["PRE_"];
+    var atual = String(CFG.prefix || "").replace(/^\s+|\s+$/g, "");
+    if (atual.length) prefixos.push(escapeRegExp(atual));
+    n = n.replace(new RegExp("^(?:" + prefixos.join("|") + ")+", "i"), "");
+    n = n.replace(/^\s+/, "").replace(/[\s_\-]+$/g, "");
+    return n || "Pre Comp";
   }
 
   function buildName(layers) {

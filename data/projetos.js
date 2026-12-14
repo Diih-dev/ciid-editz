@@ -353,37 +353,36 @@ window.PROJETOS = [
       },
     ],
   },
-,
   {
     id: "contador-ae",
     titulo: { pt: "Contador AE", en: "Contador AE" },
     categoria: "scripts",
     ano: 2026,
-    versao: "1.4.1",
+    versao: "1.4.2",
     destaque: false,
     capa: "img/covers/contador-ae.svg",
     resumo: {
-      pt: "Painel ScriptUI para criar contadores animados em camadas de texto no After Effects: n?mero, dinheiro ou tempo.",
+      pt: "Painel ScriptUI para criar contadores animados em camadas de texto no After Effects: número, dinheiro ou tempo.",
       en: "A ScriptUI panel to create animated counters on After Effects text layers: number, money or time.",
     },
     descricao: {
       pt: [
-        "Contador AE (v1.4.1) ? um painel ScriptUI dock?vel que cria ou atualiza um contador animado em uma camada de texto. Voc? define o valor inicial, o valor final e a dura??o, e o script anima tudo automaticamente.",
-        "Funciona em tr?s modos: n?mero, dinheiro e tempo (segundos ou HH:MM:SS), com prefixo/sufixo e formata??o. A anima??o ? gerada por express?o com um controle deslizante, ent?o fica f?cil ajustar depois.",
+        "Contador AE (v1.4.2) é um painel ScriptUI dockável que cria ou atualiza um contador animado em uma camada de texto. Você define o valor inicial, o valor final e a duração, e o script anima tudo automaticamente.",
+        "Funciona em três modos: número, dinheiro e tempo (segundos ou HH:MM:SS), com prefixo/sufixo e formatação. A animação é gerada por expressão com um controle deslizante, então fica fácil ajustar depois.",
       ],
       en: [
-        "Contador AE (v1.4.1) is a dockable ScriptUI panel that creates or updates an animated counter on a text layer. You set the start value, end value and duration, and the script animates it automatically.",
+        "Contador AE (v1.4.2) is a dockable ScriptUI panel that creates or updates an animated counter on a text layer. You set the start value, end value and duration, and the script animates it automatically.",
         "It works in three modes: number, money and time (seconds or HH:MM:SS), with prefix/suffix and formatting. The animation is driven by an expression with a slider control, so it's easy to tweak later.",
       ],
     },
     recursos: {
       pt: [
-        "Modos n?mero, dinheiro e tempo (MM:SS / HH:MM:SS)",
-        "Anima por express?o com controle deslizante (f?cil de ajustar)",
+        "Modos número, dinheiro e tempo (MM:SS / HH:MM:SS)",
+        "Anima por expressão com controle deslizante (fácil de ajustar)",
         "Prefixo, sufixo e separadores decimais/milhar",
         "Cria a camada de texto ou atualiza a selecionada",
-        "Bot?o para inverter o intervalo",
-        "Painel dock?vel (ScriptUI), compat?vel com After Effects",
+        "Botão para inverter o intervalo",
+        "Painel dockável (ScriptUI), compatível com After Effects",
       ],
       en: [
         "Number, money and time modes (MM:SS / HH:MM:SS)",
@@ -419,11 +418,11 @@ window.PROJETOS = [
     descricao: {
       pt: [
         "O SmartPreComp (v2.3) faz o Pre-compose como o comando nativo (Ctrl+Shift+C), mas sem a janela padrão. Ao rodar, você escolhe entre juntar todas as layers em uma única comp ou criar uma comp separada por layer — e o precomp já nasce com nome automático e duração exata do intervalo selecionado.",
-        "A janela segue o visual do SmartRender Queue, com idioma em PT/EN/ES, histórico das últimas opções e preferências salvas. Funciona como ExtendScript puro, do After Effects CC 2014 até o AE 2026, em Windows e macOS.",
+        "A janela segue o visual do SmartRender Queue, com idioma em PT/EN/ES, histórico das últimas opções e preferências salvas. O nome automático limpa contadores antigos (+2) e prefixos repetidos (PRE_PRE_) antes de montar o nome final. Funciona como ExtendScript puro, do After Effects CC 2014 até o AE 2026, em Windows e macOS.",
       ],
       en: [
         "SmartPreComp (v2.3) does Pre-compose like the native command (Ctrl+Shift+C), but without the default dialog. When you run it, you choose between merging all layers into a single comp or creating a separate comp per layer — and the precomp is created with an automatic name and the exact duration of the selected range.",
-        "The window follows the SmartRender Queue look, with PT/EN/ES language, recent-option history and saved preferences. It runs as pure ExtendScript, from After Effects CC 2014 through AE 2026, on Windows and macOS.",
+        "The window follows the SmartRender Queue look, with PT/EN/ES language, recent-option history and saved preferences. Automatic naming cleans old counters (+2) and repeated prefixes (PRE_PRE_) before building the final name. It runs as pure ExtendScript, from After Effects CC 2014 through AE 2026, on Windows and macOS.",
       ],
     },
     recursos: {
@@ -431,6 +430,7 @@ window.PROJETOS = [
         "Duas opções: juntar tudo em uma comp ou uma comp por layer",
         "Duração ajustada ao intervalo das layers selecionadas",
         "Nome automático com prefixo PRE_ e pasta _PRECOMPS",
+        "Nomes limpos: remove +2/+1 e prefixos repetidos (PRE_PRE_)",
         "Janela em PT/EN/ES com histórico das últimas escolhas",
         "Preferências salvas entre sessões",
         "ExtendScript puro, sem CEP/UXP, AE CC 2014–2026 (Windows e macOS)",
@@ -439,6 +439,7 @@ window.PROJETOS = [
         "Two modes: merge into one comp or one comp per layer",
         "Duration adjusted to the selected layers' time span",
         "Automatic naming with PRE_ prefix and _PRECOMPS folder",
+        "Clean names: removes +2/+1 counters and repeated prefixes (PRE_PRE_)",
         "PT/EN/ES window with recent-option history",
         "Preferences saved between sessions",
         "Pure ExtendScript, no CEP/UXP, AE CC 2014–2026 (Windows and macOS)",
