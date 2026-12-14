@@ -315,11 +315,11 @@ window.PROJETOS = [
     },
     descricao: {
       pt: [
-        "SmartRender Pack v0.2 (build de 09/12/2026): uma fila de renderização no estilo do Adobe Media Encoder para o After Effects. Monte a fila, acompanhe o progresso real e continue trabalhando enquanto o render roda.",
+        "SmartRender Pack v0.2 (build de 14/12/2026): uma fila de renderização no estilo do Adobe Media Encoder para o After Effects. Monte a fila, acompanhe o progresso real e continue trabalhando enquanto o render roda.",
         "A versão atual adiciona presets de plataforma (vertical 9:16, YouTube 1080p/1440p, feed 4:5 e 1:1), ProRes 4444 com alfa real e o painel do After Effects 0.3.2, com escolha de composição, envio rápido e validação de quadros e do arquivo final.",
       ],
       en: [
-        "SmartRender Pack v0.2 (09/12/2026 build): an Adobe Media Encoder-style render queue for After Effects. Line up your jobs, follow real progress and keep working while rendering runs.",
+        "SmartRender Pack v0.2 (14/12/2026 build): an Adobe Media Encoder-style render queue for After Effects. Line up your jobs, follow real progress and keep working while rendering runs.",
         "The current version adds platform presets (vertical 9:16, YouTube 1080p/1440p, feed 4:5 and 1:1), ProRes 4444 with real alpha and the After Effects 0.3.2 panel, with composition selection, quick send and frame/output validation.",
       ],
     },
