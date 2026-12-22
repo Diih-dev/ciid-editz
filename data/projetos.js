@@ -37,7 +37,7 @@ window.PROJETOS = [
     titulo: { pt: "FlasH LayeR", en: "FlasH LayeR" },
     categoria: "scripts",
     ano: 2026,
-    versao: "2.13",
+    versao: "2.14",
     destaque: true,
     capa: "img/covers/flash-layer.svg",
     video: "video/flash-layer.mp4",
@@ -47,18 +47,19 @@ window.PROJETOS = [
     },
     descricao: {
       pt: [
-        "FlasH LayeR é um painel dockável em ExtendScript (v2.13), compatível do After Effects CC 2014 até as versões atuais. Ele lê a composição ativa e age nela: sem seleção, cria uma Null no centro da comp com a duração total; com uma ou várias camadas selecionadas, cria uma Null por camada, na posição exata de cada uma, logo acima na pilha e com a duração da seleção.",
-        "O parenteamento é feito sem salto: a Null é posicionada antes de receber os filhos, então nada muda de lugar. Sólidos e ajustes seguem a seleção, e o painel ainda acompanha o tema claro/escuro do After Effects, fala PT, EN e ES e guarda suas preferências entre sessões.",
+        "FlasH LayeR é um painel dockável em ExtendScript (v2.14), compatível do After Effects CC 2014 até as versões atuais. Ele lê a composição ativa e age nela: sem seleção, cria uma Null no centro da comp com a duração total; com uma ou várias camadas selecionadas, cria uma Null por camada, na posição exata de cada uma, logo acima na pilha e com a duração da seleção.",
+        "O parenteamento é feito sem salto: a Null é posicionada antes de receber os filhos, então nada muda de lugar. Depois de criar os Nulls, a seleção original das camadas é restaurada para repetir a ação sem reselecionar. Sólidos e ajustes seguem a seleção, e o painel acompanha o tema claro/escuro do After Effects, fala PT, EN e ES e guarda suas preferências entre sessões.",
       ],
       en: [
-        "FlasH LayeR is a dockable ExtendScript panel (v2.13) compatible with After Effects CC 2014 through current versions. It reads the active composition and works on it: with nothing selected it creates a null at the comp center with full duration; with one or more layers selected it creates one null per layer, at each layer's exact position, right above it in the stack and with the selection's duration.",
-        "Parenting happens without a jump: the null is positioned before receiving its children, so nothing moves. Solids and adjustments follow the selection, and the panel also matches After Effects' light/dark theme, speaks PT, EN and ES and remembers your preferences between sessions.",
+        "FlasH LayeR is a dockable ExtendScript panel (v2.14) compatible with After Effects CC 2014 through current versions. It reads the active composition and works on it: with nothing selected it creates a null at the comp center with full duration; with one or more layers selected it creates one null per layer, at each layer's exact position, right above it in the stack and with the selection's duration.",
+        "Parenting happens without a jump: the null is positioned before receiving its children, so nothing moves. After creating Nulls, the original layer selection is restored so you can repeat the action without reselecting. Solids and adjustments follow the selection, and the panel matches After Effects' light/dark theme, speaks PT, EN and ES and remembers your preferences between sessions.",
       ],
     },
     recursos: {
       pt: [
         "Null adaptativo: 1 para a comp ou 1 por camada selecionada",
         "Parenteamento sem salto de posição",
+        "Restaura a seleção original após criar Nulls (repetir sem reselecionar)",
         "Sólido e ajuste no lugar certo da pilha",
         "Selecionar todas as camadas e exibir a comp ativa no painel",
         "Painel dockável (ScriptUI) que acompanha o tema claro/escuro do AE",
@@ -68,6 +69,7 @@ window.PROJETOS = [
       en: [
         "Adaptive null: one for the comp or one per selected layer",
         "Parenting without position jumps",
+        "Restores original selection after creating Nulls (repeat without reselecting)",
         "Solid and adjustment in the right stack position",
         "Select all layers and show the active comp in the panel",
         "Dockable ScriptUI panel that follows AE's light/dark theme",
@@ -315,11 +317,11 @@ window.PROJETOS = [
     },
     descricao: {
       pt: [
-        "SmartRender Pack v0.2 (build de 14/12/2026, com correções de erros de renderização): uma fila de renderização no estilo do Adobe Media Encoder para o After Effects. Monte a fila, acompanhe o progresso real e continue trabalhando enquanto o render roda.",
+        "SmartRender Pack v0.2 (build de 21/12/2026, com correções de erros de renderização): uma fila de renderização no estilo do Adobe Media Encoder para o After Effects. Monte a fila, acompanhe o progresso real e continue trabalhando enquanto o render roda.",
         "A versão atual adiciona presets de plataforma (vertical 9:16, YouTube 1080p/1440p, feed 4:5 e 1:1), ProRes 4444 com alfa real e o painel do After Effects 0.3.2, com escolha de composição, envio rápido e validação de quadros e do arquivo final.",
       ],
       en: [
-        "SmartRender Pack v0.2 (14/12/2026 build, with rendering error fixes): an Adobe Media Encoder-style render queue for After Effects. Line up your jobs, follow real progress and keep working while rendering runs.",
+        "SmartRender Pack v0.2 (21/12/2026 build, with rendering error fixes): an Adobe Media Encoder-style render queue for After Effects. Line up your jobs, follow real progress and keep working while rendering runs.",
         "The current version adds platform presets (vertical 9:16, YouTube 1080p/1440p, feed 4:5 and 1:1), ProRes 4444 with real alpha and the After Effects 0.3.2 panel, with composition selection, quick send and frame/output validation.",
       ],
     },

@@ -444,9 +444,13 @@
   }
 
   /* ---------------- render: detalhe ---------------- */
+  function supportLinkHTML() {
+    return '<a class="btn btn--ghost btn--support" href="https://livepix.gg/ciid" target="_blank" rel="noopener">' +
+      '<span class="icon">' + icons.external + "</span>" + esc(t("contact.support")) + "</a>";
+  }
+
   function linksHTML(p) {
     var links = Array.isArray(p.links) ? p.links : [];
-    if (!links.length) return "";
 
     var buttons = links.map(function (link, index) {
       var isDownload = link.tipo === "download";
@@ -464,6 +468,8 @@
       return '<a class="btn ' + variant + '" href="' + esc(link.url) + '" ' + attrs + ">" +
         '<span class="icon">' + iconName + "</span>" + label + "</a>";
     }).join("");
+
+    buttons += supportLinkHTML();
 
     return '<div class="detail-actions">' + buttons + "</div>";
   }

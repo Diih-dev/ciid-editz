@@ -4,6 +4,7 @@ Script ExtendScript (`.jsx`) para automatizar camadas no After Effects, compatí
 
 Arquivo do script: `FlasH_LayeR.jsx`
 
+> **v2.14:** ao criar Null(s), a seleção original das camadas é restaurada para repetir a ação sem reselecionar.
 > **v2.13:** o botão `+ Camera 3D` foi removido do painel.
 
 ---
