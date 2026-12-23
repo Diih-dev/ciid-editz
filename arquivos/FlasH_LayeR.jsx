@@ -1,6 +1,6 @@
 /*
  * FlasH LayeR
- * Versao 2.14
+ * Versao 2.13
  *
  * Script para After Effects CC 2014 (13.0) ate versoes atuais.
  * Usa apenas APIs ExtendScript antigas, sem recursos modernos de JavaScript.
@@ -22,7 +22,7 @@
 (function (thisObj) {
 
     var SCRIPT_TITLE = "FlasH LayeR";
-    var VERSION = "2.14";
+    var VERSION = "2.13";
 
     // ---------------------------------------------------------------
     // Idiomas / Languages / Idiomas
@@ -463,12 +463,6 @@
                 alert(t("errParentPartial"));
             }
         }
-
-        // Mantem a selecao original para permitir repetir a acao sem reselecionar.
-        try { ctrl.selected = false; } catch (e0) {}
-        for (var j = 0; j < selected.length; j++) {
-            try { selected[j].selected = true; } catch (e2) {}
-        }
     }
 
     // Cria um Null independente para cada camada selecionada.
@@ -481,7 +475,6 @@
 
         var linked = 0;
         var failed = 0;
-        var created = [];
 
         for (var i = 0; i < selected.length; i++) {
             var lyr = selected[i];
@@ -498,7 +491,6 @@
             ctrl.name = "CTRL_" + lyr.name;
             configureNull(ctrl, center, start, end);
             placeNewLayer(ctrl, [lyr]);
-            created.push(ctrl);
 
             if (doParent) {
                 try {
@@ -512,15 +504,6 @@
                     failed++;
                 }
             }
-        }
-
-        // Ao criar camadas o AE seleciona os novos nulls e desfaz a selecao original.
-        // Restauramos as camadas originais para o usuario poder repetir a acao.
-        for (var j = 0; j < created.length; j++) {
-            try { created[j].selected = false; } catch (e1) {}
-        }
-        for (var k = 0; k < selected.length; k++) {
-            try { selected[k].selected = true; } catch (e2) {}
         }
 
         if (doParent) {
