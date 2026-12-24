@@ -1,6 +1,6 @@
 /*
  * FlasH LayeR
- * Versao 2.13
+ * Versao 2.19
  *
  * Script para After Effects CC 2014 (13.0) ate versoes atuais.
  * Usa apenas APIs ExtendScript antigas, sem recursos modernos de JavaScript.
@@ -8,6 +8,7 @@
  * Funcoes:
  *  - Criar camada Null controladora, com opcao de parentear as selecionadas
  *  - Criar um Null para cada camada selecionada
+ *  - Criar 2 ou 3 Nulls de uma vez (+2, +3)
  *  - Criar solido e ajuste
  *  - Selecionar todas as camadas da composicao ativa
  *
@@ -22,7 +23,7 @@
 (function (thisObj) {
 
     var SCRIPT_TITLE = "FlasH LayeR";
-    var VERSION = "2.13";
+    var VERSION = "2.19";
 
     // ---------------------------------------------------------------
     // Idiomas / Languages / Idiomas
@@ -42,6 +43,8 @@
             selectAll: "Selecionar todas as camadas",
             langLabel: "Idioma",
             tipNull: "Cria Nulls na posicao da selecao, logo acima das camadas. Uma selecionada: 1 Null. Varias: 1 por camada. Nenhuma: centro da comp.",
+            tipNull2: "Cria 2 Nulls em cadeia (null 2 filho do null 1) e parenteia a selecao ao ultimo Null.",
+            tipNull3: "Cria 3 Nulls em cadeia (3 -> 2 -> 1) e parenteia a selecao ao ultimo Null.",
             tipSolid: "Cria um solido do tamanho da comp, logo acima da selecao.",
             tipAdjust: "Cria uma camada de ajuste do tamanho da comp, logo acima da selecao.",
             tipParent: "Se marcado, as camadas sao parenteadas aos Nulls criados.",
@@ -70,6 +73,8 @@
             selectAll: "Select all layers",
             langLabel: "Language",
             tipNull: "Creates Nulls at the selection position, just above the layers. One selected: 1 Null. Several: 1 per layer. None: comp center.",
+            tipNull2: "Creates 2 chained Nulls (null 2 child of null 1) and parents the selection to the last Null.",
+            tipNull3: "Creates 3 chained Nulls (3 -> 2 -> 1) and parents the selection to the last Null.",
             tipSolid: "Creates a solid matching the comp size, just above the selection.",
             tipAdjust: "Creates an adjustment layer matching the comp size, just above the selection.",
             tipParent: "When checked, layers are parented to the created Nulls.",
@@ -98,6 +103,8 @@
             selectAll: "Seleccionar todas las capas",
             langLabel: "Idioma",
             tipNull: "Crea Nulls en la posicion de la seleccion, justo encima de las capas. Una seleccionada: 1 Null. Varias: 1 por capa. Ninguna: centro de la comp.",
+            tipNull2: "Crea 2 Nulls en cadena (null 2 hijo del null 1) y vincula la seleccion al ultimo Null.",
+            tipNull3: "Crea 3 Nulls en cadena (3 -> 2 -> 1) y vincula la seleccion al ultimo Null.",
             tipSolid: "Crea un solido con las dimensiones de la comp, justo encima de la seleccion.",
             tipAdjust: "Crea una capa de ajuste con las dimensiones de la comp, justo encima de la seleccion.",
             tipParent: "Si esta marcado, las capas se vinculan a los Nulls creados.",
@@ -426,6 +433,23 @@
         }
     }
 
+    // Null da cadeia (+2 / +3): Anchor Point sempre no centro do null
+    // (100x100 => [50,50]) e Position no ponto da selecao/comp.
+    // Aplicado ANTES de parentear, como no botao de um Null so.
+    function configureChainNull(ctrl, start, end, is3D, pos) {
+        ctrl.label = 9;
+        ctrl.inPoint = start;
+        ctrl.outPoint = end;
+        if (is3D) {
+            ctrl.threeDLayer = true;
+            ctrl.property("Anchor Point").setValue([50, 50, 0]);
+            ctrl.property("Position").setValue([pos[0], pos[1], pos[2]]);
+        } else {
+            ctrl.property("Anchor Point").setValue([50, 50]);
+            ctrl.property("Position").setValue([pos[0], pos[1]]);
+        }
+    }
+
     function addNullLayer(comp, doParent) {
         var selected = getSelectedLayers(comp);
         var range = getRange(comp, selected);
@@ -460,6 +484,78 @@
             if (linked === 0 && failed > 0) {
                 alert(t("errParent"));
             } else if (failed > 0) {
+                alert(t("errParentPartial"));
+            }
+        }
+    }
+
+    // Cria uma quantidade fixa de Nulls (2 ou 3) de uma vez e os parenteia
+    // em cadeia: null 1 = None, null 2 -> null 1, null 3 -> null 2.
+    // As camadas selecionadas viram filhas do ULTIMO Null da cadeia.
+    // Primeiro cria e configura todos os Nulls (anchor centralizado + position
+    // no centro da selecao/comp); so depois faz os parents, sem alterar mais
+    // o Transform de nenhum Null nem das camadas.
+    function addMultipleNulls(comp, count, doParent) {
+        var selected = getSelectedLayers(comp);
+        var range = getRange(comp, selected);
+        var end = range.start + range.duration;
+        var center = getSelectionCenter(comp, selected);
+        var pos = center.is3D
+            ? [center.x, center.y, center.z]
+            : [center.x, center.y];
+        var created = [];
+        var n, i;
+
+        // Etapa 1: cria todos os Nulls e ajusta Anchor/Position de cada um.
+        for (n = 0; n < count; n++) {
+            var ctrl = comp.layers.addNull(end);
+            ctrl.name = (n === 0) ? ("CTRL_" + comp.name) : ("CTRL_" + comp.name + " " + (n + 1));
+            placeNewLayer(ctrl, selected);
+            configureChainNull(ctrl, range.start, end, center.is3D, pos);
+            created.push(ctrl);
+        }
+
+        var linked = 0;
+        var failed = 0;
+
+        // Etapa 2: apenas parents, sem tocar mais no Transform de ninguem.
+        if (doParent) {
+            // Cadeia entre os Nulls: cada um e filho do anterior.
+            for (n = 1; n < created.length; n++) {
+                try {
+                    created[n].parent = created[n - 1];
+                    if (created[n].parent === created[n - 1]) {
+                        linked++;
+                    } else {
+                        failed++;
+                    }
+                } catch (eChain) {
+                    failed++;
+                }
+            }
+
+            // Camadas selecionadas sao filhas do ultimo Null da cadeia.
+            if (selected.length > 0) {
+                var last = created[created.length - 1];
+                for (i = 0; i < selected.length; i++) {
+                    try {
+                        selected[i].parent = last;
+                        if (selected[i].parent === last) {
+                            linked++;
+                        } else {
+                            failed++;
+                        }
+                    } catch (e) {
+                        failed++;
+                    }
+                }
+            }
+        }
+
+        if (failed > 0) {
+            if (linked === 0) {
+                alert(t("errParent"));
+            } else {
                 alert(t("errParentPartial"));
             }
         }
@@ -886,6 +982,14 @@
     var nullBtn = createRow1.add("button", undefined, t("nullBtn"));
     nullBtn.helpTip = t("tipNull");
 
+    var nullBtn2 = createRow1.add("button", undefined, "+2");
+    nullBtn2.preferredSize = [42, 32];
+    nullBtn2.helpTip = t("tipNull2");
+
+    var nullBtn3 = createRow1.add("button", undefined, "+3");
+    nullBtn3.preferredSize = [42, 32];
+    nullBtn3.helpTip = t("tipNull3");
+
     var createRow2 = win.add("group");
     createRow2.alignment = ["fill", "top"];
     createRow2.alignChildren = ["fill", "fill"];
@@ -916,6 +1020,18 @@
             } else {
                 addNullLayer(comp, parentChk.value);
             }
+        });
+    };
+
+    nullBtn2.onClick = function () {
+        withComp(function (comp) {
+            addMultipleNulls(comp, 2, parentChk.value);
+        });
+    };
+
+    nullBtn3.onClick = function () {
+        withComp(function (comp) {
+            addMultipleNulls(comp, 3, parentChk.value);
         });
     };
 
@@ -970,6 +1086,8 @@
         createSectionLbl.text = t("createLayers");
         nullBtn.text = t("nullBtn");
         nullBtn.helpTip = t("tipNull");
+        nullBtn2.helpTip = t("tipNull2");
+        nullBtn3.helpTip = t("tipNull3");
         solidBtn.text = t("solidBtn");
         solidBtn.helpTip = t("tipSolid");
         adjBtn.text = t("adjustBtn");
