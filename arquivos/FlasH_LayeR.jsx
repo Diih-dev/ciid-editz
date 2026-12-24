@@ -1,6 +1,6 @@
 /*
  * FlasH LayeR
- * Versao 2.19
+ * Versao 2.22
  *
  * Script para After Effects CC 2014 (13.0) ate versoes atuais.
  * Usa apenas APIs ExtendScript antigas, sem recursos modernos de JavaScript.
@@ -23,7 +23,7 @@
 (function (thisObj) {
 
     var SCRIPT_TITLE = "FlasH LayeR";
-    var VERSION = "2.19";
+    var VERSION = "2.22";
 
     // ---------------------------------------------------------------
     // Idiomas / Languages / Idiomas
@@ -433,31 +433,17 @@
         }
     }
 
-    // Null da cadeia (+2 / +3): Anchor Point sempre no centro do null
-    // (100x100 => [50,50]) e Position no ponto da selecao/comp.
-    // Aplicado ANTES de parentear, como no botao de um Null so.
-    function configureChainNull(ctrl, start, end, is3D, pos) {
-        ctrl.label = 9;
-        ctrl.inPoint = start;
-        ctrl.outPoint = end;
-        if (is3D) {
-            ctrl.threeDLayer = true;
-            ctrl.property("Anchor Point").setValue([50, 50, 0]);
-            ctrl.property("Position").setValue([pos[0], pos[1], pos[2]]);
-        } else {
-            ctrl.property("Anchor Point").setValue([50, 50]);
-            ctrl.property("Position").setValue([pos[0], pos[1]]);
-        }
-    }
-
-    function addNullLayer(comp, doParent) {
-        var selected = getSelectedLayers(comp);
+    // Funcao unica de criacao de Null, usada por + Null, +2 e +3.
+    // selectedOverride e nameOverride sao opcionais e servem apenas para
+    // +2/+3 reutilizarem exatamente o mesmo Anchor/Position/tempo do + Null.
+    function addNullLayer(comp, doParent, selectedOverride, nameOverride) {
+        var selected = selectedOverride || getSelectedLayers(comp);
         var range = getRange(comp, selected);
         var end = range.start + range.duration;
         var center = getSelectionCenter(comp, selected);
 
         var ctrl = comp.layers.addNull(end);
-        ctrl.name = "CTRL_" + comp.name;
+        ctrl.name = nameOverride || ("CTRL_" + comp.name);
         placeNewLayer(ctrl, selected);
         configureNull(ctrl, center, range.start, end);
 
@@ -487,32 +473,23 @@
                 alert(t("errParentPartial"));
             }
         }
+
+        return ctrl;
     }
 
-    // Cria uma quantidade fixa de Nulls (2 ou 3) de uma vez e os parenteia
-    // em cadeia: null 1 = None, null 2 -> null 1, null 3 -> null 2.
-    // As camadas selecionadas viram filhas do ULTIMO Null da cadeia.
-    // Primeiro cria e configura todos os Nulls (anchor centralizado + position
-    // no centro da selecao/comp); so depois faz os parents, sem alterar mais
-    // o Transform de nenhum Null nem das camadas.
+    // Cria 2 ou 3 Nulls reutilizando a MESMA funcao do botao + Null
+    // (addNullLayer), sem nenhum ajuste proprio de Transform.
+    // Depois faz apenas a cadeia: null 1 = None, null 2 -> null 1,
+    // null 3 -> null 2, e as camadas selecionadas -> ultimo Null.
     function addMultipleNulls(comp, count, doParent) {
         var selected = getSelectedLayers(comp);
-        var range = getRange(comp, selected);
-        var end = range.start + range.duration;
-        var center = getSelectionCenter(comp, selected);
-        var pos = center.is3D
-            ? [center.x, center.y, center.z]
-            : [center.x, center.y];
         var created = [];
         var n, i;
 
-        // Etapa 1: cria todos os Nulls e ajusta Anchor/Position de cada um.
+        // Etapa 1: cria todos com addNullLayer (mesmo Anchor/Position do + Null).
         for (n = 0; n < count; n++) {
-            var ctrl = comp.layers.addNull(end);
-            ctrl.name = (n === 0) ? ("CTRL_" + comp.name) : ("CTRL_" + comp.name + " " + (n + 1));
-            placeNewLayer(ctrl, selected);
-            configureChainNull(ctrl, range.start, end, center.is3D, pos);
-            created.push(ctrl);
+            var name = (n === 0) ? ("CTRL_" + comp.name) : ("CTRL_" + comp.name + " " + (n + 1));
+            created.push(addNullLayer(comp, false, selected, name));
         }
 
         var linked = 0;
@@ -550,6 +527,29 @@
                     }
                 }
             }
+        }
+
+        // Etapa 3: apenas ajusta a selecao final. A pilha permanece com os
+        // Nulls acima da camada (Null do topo = created[0]) e o render embaixo.
+        // Nao altera parents, ordem das camadas nem Transform.
+        for (i = 0; i < created.length; i++) {
+            try { created[i].selected = false; } catch (eDesel) {}
+        }
+        for (i = 0; i < selected.length; i++) {
+            try { selected[i].selected = false; } catch (eSel) {}
+        }
+        // Seleciona apenas o Null mais alto na pilha (ex.: Null 52).
+        var topNull = null;
+        for (i = 1; i <= comp.numLayers && !topNull; i++) {
+            for (n = 0; n < created.length; n++) {
+                if (comp.layer(i) === created[n]) {
+                    topNull = created[n];
+                    break;
+                }
+            }
+        }
+        if (topNull) {
+            try { topNull.selected = true; } catch (eTop) {}
         }
 
         if (failed > 0) {

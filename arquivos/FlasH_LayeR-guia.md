@@ -5,7 +5,7 @@ Script ExtendScript (`.jsx`) para automatizar camadas no After Effects, compatí
 Arquivo do script: `FlasH_LayeR.jsx`
 
 > **v2.13:** o botão `+ Camera 3D` foi removido do painel.
-> **v2.14 – v2.19:** botões `+2` e `+3` ao lado de `+ Null`: criam 2 ou 3 Nulls **em cadeia** (null 1 = None, null 2 → null 1, null 3 → null 2) e parenteiam todas as camadas selecionadas ao **último** Null da cadeia. Primeiro todos os Nulls são criados e configurados com **Anchor Point no centro** (`[50,50]` / `[50,50,0]` em 3D) e Position no centro da seleção/comp (igual ao botão de um Null só); só depois são feitos os parents, sem alterar mais o Transform de nenhum Null nem das camadas.
+> **v2.14 – v2.22:** botões `+2` e `+3` ao lado de `+ Null`: reutilizam **exatamente a mesma função de criação do `+ Null`** (mesmo Anchor Point, Position, tempo e pilha), sem ajustes de Transform próprios. Depois fazem apenas a cadeia (null 1 = None, null 2 → null 1, null 3 → null 2) e parenteiam todas as camadas selecionadas ao **último** Null. A pilha fica com os Nulls acima da camada original (ex.: Null 52, Null 53, Null 54, render) e, ao final, **apenas o Null do topo (Null 52) fica selecionado**. O botão `+ Null` não foi alterado.
 
 ---
 

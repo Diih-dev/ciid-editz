@@ -37,7 +37,7 @@ window.PROJETOS = [
     titulo: { pt: "FlasH LayeR", en: "FlasH LayeR" },
     categoria: "scripts",
     ano: 2026,
-    versao: "2.19",
+    versao: "2.22",
     destaque: true,
     capa: "img/covers/flash-layer.svg",
     video: "video/flash-layer.mp4",
@@ -47,18 +47,18 @@ window.PROJETOS = [
     },
     descricao: {
       pt: [
-        "FlasH LayeR é um painel dockável em ExtendScript (v2.19), compatível do After Effects CC 2014 até as versões atuais. Ele lê a composição ativa e age nela: sem seleção, cria uma Null no centro da comp com a duração total; com uma ou várias camadas selecionadas, cria uma Null por camada, na posição exata de cada uma, logo acima na pilha e com a duração da seleção.",
-        "Os botões +2 e +3 criam 2 ou 3 Nulls em cadeia (null 1 sem pai, null 2 filho do 1, null 3 filho do 2) e parenteiam as camadas selecionadas ao último Null. Todos os Nulls são criados com Anchor Point no centro e Position no centro da seleção/comp antes dos vínculos, sem salto de posição. Sólidos e ajustes seguem a seleção, e o painel acompanha o tema claro/escuro do After Effects, fala PT, EN e ES e guarda suas preferências entre sessões.",
+        "FlasH LayeR é um painel dockável em ExtendScript (v2.22), compatível do After Effects CC 2014 até as versões atuais. Ele lê a composição ativa e age nela: sem seleção, cria uma Null no centro da comp com a duração total; com uma ou várias camadas selecionadas, cria uma Null por camada, na posição exata de cada uma, logo acima na pilha e com a duração da seleção.",
+        "Os botões +2 e +3 reutilizam exatamente a mesma criação do + Null (mesmo Anchor Point, Position, tempo e pilha), sem ajustes próprios de Transform: só montam a cadeia (null 1 sem pai, null 2 filho do 1, null 3 filho do 2), parenteiam as camadas selecionadas ao último Null e deixam selecionado apenas o Null do topo da pilha. Sólidos e ajustes seguem a seleção, e o painel acompanha o tema claro/escuro do After Effects, fala PT, EN e ES e guarda suas preferências entre sessões.",
       ],
       en: [
-        "FlasH LayeR is a dockable ExtendScript panel (v2.19) compatible with After Effects CC 2014 through current versions. It reads the active composition and works on it: with nothing selected it creates a null at the comp center with full duration; with one or more layers selected it creates one null per layer, at each layer's exact position, right above it in the stack and with the selection's duration.",
-        "The +2 and +3 buttons create 2 or 3 chained Nulls (null 1 has no parent, null 2 is child of 1, null 3 child of 2) and parent the selected layers to the last Null. All Nulls are created with a centered Anchor Point and Position at the selection/comp center before linking, so nothing jumps. Solids and adjustments follow the selection, and the panel matches After Effects' light/dark theme, speaks PT, EN and ES and remembers your preferences between sessions.",
+        "FlasH LayeR is a dockable ExtendScript panel (v2.22) compatible with After Effects CC 2014 through current versions. It reads the active composition and works on it: with nothing selected it creates a null at the comp center with full duration; with one or more layers selected it creates one null per layer, at each layer's exact position, right above it in the stack and with the selection's duration.",
+        "The +2 and +3 buttons reuse the exact same creation routine as + Null (same Anchor Point, Position, timing and stack placement), with no separate Transform tweaks: they only build the chain (null 1 has no parent, null 2 is child of 1, null 3 child of 2), parent the selected layers to the last Null and leave only the topmost Null selected. Solids and adjustments follow the selection, and the panel matches After Effects' light/dark theme, speaks PT, EN and ES and remembers your preferences between sessions.",
       ],
     },
     recursos: {
       pt: [
         "Null adaptativo: 1 para a comp ou 1 por camada selecionada",
-        "Botões +2 e +3: 2 ou 3 Nulls em cadeia, camadas parenteadas ao último Null",
+        "Botões +2 e +3: 2 ou 3 Nulls em cadeia usando a mesma criação do + Null, com apenas o Null do topo selecionado ao final",
         "Parenteamento sem salto de posição",
         "Sólido e ajuste no lugar certo da pilha",
         "Selecionar todas as camadas e exibir a comp ativa no painel",
@@ -68,7 +68,7 @@ window.PROJETOS = [
       ],
       en: [
         "Adaptive null: one for the comp or one per selected layer",
-        "+2 and +3 buttons: 2 or 3 chained Nulls, layers parented to the last Null",
+        "+2 and +3 buttons: 2 or 3 chained Nulls using the same creation routine as + Null, leaving only the top Null selected",
         "Parenting without position jumps",
         "Solid and adjustment in the right stack position",
         "Select all layers and show the active comp in the panel",
